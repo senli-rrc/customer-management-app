@@ -5,4 +5,9 @@ class Customer < ApplicationRecord
   validates :phone_number, format: { with: /\A[\d\s\-\(\)\+\.]+\z/, message: "must be a valid phone number" }, allow_blank: true
   validates :email_address, format: { with: URI::MailTo::EMAIL_REGEXP }, allow_blank: true
   validates :notes, length: { maximum: 1000 }
+
+  # Define searchable attributes for Ransack (used by ActiveAdmin)
+  def self.ransackable_attributes(auth_object = nil)
+    [ "created_at", "email_address", "full_name", "id", "notes", "phone_number", "updated_at" ]
+  end
 end
