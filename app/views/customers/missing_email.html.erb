@@ -1,0 +1,71 @@
+<!-- app/views/customers/missing_email.html.erb -->
+<div class="hero is-warning is-small mb-5">
+  <div class="hero-body">
+    <div class="container">
+      <h1 class="title is-2">
+        <i class="fas fa-envelope-open-text mr-3"></i>
+        <%= @page_title %>
+      </h1>
+      <p class="subtitle">
+        <strong><%= @customers.count %></strong> customers need email addresses
+      </p>
+    </div>
+  </div>
+</div>
+
+<div class="columns">
+  <div class="column is-8">
+    <% if @customers.any? %>
+      <div class="notification is-info">
+        <p class="title is-6">Action Required</p>
+        <p>The following customers are missing email addresses. Consider contacting them to update their information.</p>
+      </div>
+
+      <div class="customers-list">
+        <% @customers.each do |customer| %>
+          <%= render 'customer', customer: customer %>
+        <% end %>
+      </div>
+    <% else %>
+      <div class="notification is-success">
+        <p class="title is-5">Great news!</p>
+        <p>All customers have email addresses on file.</p>
+      </div>
+    <% end %>
+  </div>
+
+  <div class="column is-4">
+    <div class="box">
+      <h3 class="title is-5">Navigation</h3>
+      <div class="content">
+        <p><strong>Other Views:</strong></p>
+        <ul>
+          <li>
+            <%= link_to root_path, class: "has-text-link" do %>
+              <i class="fas fa-home mr-2"></i>
+              All Customers
+            <% end %>
+          </li>
+          <li>
+            <%= link_to alphabetized_customers_path, class: "has-text-link" do %>
+              <i class="fas fa-sort-alpha-down mr-2"></i>
+              Alphabetized List
+            <% end %>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="box">
+      <h3 class="title is-5">Statistics</h3>
+      <div class="content">
+        <p><strong>Email Status:</strong></p>
+        <ul>
+          <li>Missing: <strong><%= Customer.where(email_address: [nil, ""]).count %></strong></li>
+          <li>Complete: <strong><%= Customer.where.not(email_address: [nil, ""]).count %></strong></li>
+          <li>Total: <strong><%= Customer.count %></strong></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,85 @@
+<!-- app/views/customers/_customer.html.erb -->
+<div class="card mb-4">
+  <div class="card-content">
+    <div class="media">
+      <div class="media-left">
+        <figure class="image is-96x96">
+          <% if customer.image.attached? %>
+            <%= image_tag customer.image, alt: "#{customer.full_name}'s profile picture", class: "is-rounded" %>
+          <% else %>
+            <div class="has-background-grey-lighter has-text-grey-dark is-rounded" style="width: 96px; height: 96px; display: flex; align-items: center; justify-content: center;">
+              <i class="fas fa-user fa-2x"></i>
+            </div>
+          <% end %>
+        </figure>
+      </div>
+
+      <div class="media-content">
+        <div class="content">
+          <p class="title is-5 mb-2">
+            <%= customer.full_name %>
+          </p>
+
+          <div class="field is-grouped is-grouped-multiline mb-3">
+            <% if customer.phone_number.present? %>
+              <div class="control">
+                <div class="tags has-addons">
+                  <span class="tag is-light">
+                    <i class="fas fa-phone mr-1"></i>
+                    Phone
+                  </span>
+                  <span class="tag is-info">
+                    <%= customer.phone_number %>
+                  </span>
+                </div>
+              </div>
+            <% end %>
+
+            <% if customer.email_address.present? %>
+              <div class="control">
+                <div class="tags has-addons">
+                  <span class="tag is-light">
+                    <i class="fas fa-envelope mr-1"></i>
+                    Email
+                  </span>
+                  <span class="tag is-link">
+                    <%= customer.email_address %>
+                  </span>
+                </div>
+              </div>
+            <% else %>
+              <div class="control">
+                <div class="tags has-addons">
+                  <span class="tag is-light">
+                    <i class="fas fa-envelope mr-1"></i>
+                    Email
+                  </span>
+                  <span class="tag is-warning">
+                    Not provided
+                  </span>
+                </div>
+              </div>
+            <% end %>
+          </div>
+
+          <% if customer.notes.present? %>
+            <div class="content is-size-6 has-text-grey-dark">
+              <p class="has-text-weight-medium mb-2">
+                <i class="fas fa-sticky-note mr-1"></i>
+                Notes:
+              </p>
+              <div class="box is-light has-background-white-bis">
+                <%= simple_format(customer.notes) %>
+              </div>
+            </div>
+          <% end %>
+
+          <div class="is-size-7 has-text-grey mt-3">
+            <i class="fas fa-clock mr-1"></i>
+            Customer since <%= customer.created_at.strftime("%B %d, %Y") %>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

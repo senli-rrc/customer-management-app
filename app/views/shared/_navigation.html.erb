@@ -1,0 +1,39 @@
+<!-- app/views/shared/_navigation.html.erb -->
+<nav class="navbar is-light mb-5" role="navigation" aria-label="main navigation">
+  <div class="navbar-brand">
+    <div class="navbar-item">
+      <h1 class="title is-4 has-text-primary">
+        <i class="fas fa-users mr-2"></i>
+        Customer Management
+      </h1>
+    </div>
+  </div>
+
+  <div class="navbar-menu">
+    <div class="navbar-start">
+      <%= link_to root_path, class: "navbar-item #{'is-active' if current_page?(root_path)}" do %>
+        <i class="fas fa-home mr-2"></i>
+        All Customers
+      <% end %>
+
+      <%= link_to alphabetized_customers_path, class: "navbar-item #{'is-active' if current_page?(alphabetized_customers_path)}" do %>
+        <i class="fas fa-sort-alpha-down mr-2"></i>
+        Alphabetized
+      <% end %>
+
+      <%= link_to missing_email_customers_path, class: "navbar-item #{'is-active' if current_page?(missing_email_customers_path)}" do %>
+        <i class="fas fa-envelope-open-text mr-2"></i>
+        Missing Email
+      <% end %>
+    </div>
+
+    <div class="navbar-end">
+      <div class="navbar-item">
+        <%= link_to "/admin", class: "button is-primary" do %>
+          <i class="fas fa-cog mr-2"></i>
+          Admin Panel
+        <% end %>
+      </div>
+    </div>
+  </div>
+</nav>
