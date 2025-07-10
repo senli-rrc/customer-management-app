@@ -8,6 +8,6 @@ class Customer < ApplicationRecord
 
   # Define searchable attributes for Ransack (used by ActiveAdmin)
   def self.ransackable_attributes(auth_object = nil)
-    [ "created_at", "email_address", "full_name", "id", "notes", "phone_number", "updated_at" ]
+    ["created_at", "email_address", "full_name", "id", "notes", "phone_number", "province", "updated_at"]
   end
 end

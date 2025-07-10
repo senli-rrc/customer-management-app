@@ -1,31 +1,197 @@
 // app/assets/stylesheets/customers.scss
-.customers-list {
-  .card {
-    transition: all 0.3s ease;
 
-    &:hover {
-      box-shadow: 0 8px 16px rgba(0,0,0,0.1);
-      transform: translateY(-2px);
+// Container for all customers
+.customers-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 20px;
+  margin-top: 20px;
+}
+
+// Individual customer card
+.customer-card {
+  background: white;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  padding: 20px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  transition: all 0.3s ease;
+
+  &:hover {
+    box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+    transform: translateY(-2px);
+  }
+}
+
+// Customer name at top
+.customer-header {
+  margin-bottom: 15px;
+
+  .customer-name {
+    font-size: 1.2em;
+    font-weight: 600;
+    color: #333;
+    margin: 0;
+    text-align: center;
+  }
+}
+
+// Customer image section
+.customer-image {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 15px;
+
+  img {
+    width: 200px;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 8px;
+    border: 2px solid #f0f0f0;
+  }
+
+  .placeholder-image {
+    width: 200px;
+    height: 150px;
+    background: #f8f9fa;
+    border: 2px solid #e9ecef;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #6c757d;
+    font-size: 2em;
+  }
+}
+
+// Customer details section
+.customer-details {
+  text-align: left;
+}
+
+// Province info
+.customer-info {
+  margin-bottom: 15px;
+
+  .info-label {
+    font-weight: 600;
+    color: #666;
+    margin: 0 0 2px 0;
+    font-size: 0.9em;
+  }
+
+  .info-value {
+    margin: 0;
+    color: #333;
+    font-size: 1em;
+  }
+}
+
+// Contact information
+.customer-contact {
+  margin-bottom: 15px;
+
+  .phone-number {
+    margin: 0 0 5px 0;
+    color: #333;
+    font-size: 0.95em;
+  }
+
+  .email-address {
+    margin: 0;
+    color: #666;
+    font-size: 0.9em;
+    font-style: italic;
+  }
+}
+
+// Notes section
+.customer-notes {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid #eee;
+
+  p {
+    margin: 0;
+    font-size: 0.9em;
+    color: #666;
+    line-height: 1.4;
+  }
+}
+
+// Page header styling
+.page-header {
+  margin-bottom: 30px;
+
+  .page-title {
+    font-size: 2.5em;
+    font-weight: 700;
+    color: #333;
+    margin: 0 0 10px 0;
+  }
+
+  .page-subtitle {
+    color: #666;
+    font-size: 1.1em;
+    margin: 0;
+  }
+}
+
+// Navigation styling
+.customers-nav {
+  background: #f8f9fa;
+  padding: 15px;
+  border-radius: 8px;
+  margin-bottom: 30px;
+
+  .nav-links {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+
+    a {
+      padding: 8px 16px;
+      background: white;
+      border: 1px solid #ddd;
+      border-radius: 4px;
+      text-decoration: none;
+      color: #333;
+      transition: all 0.3s ease;
+
+      &:hover {
+        background: #007bff;
+        color: white;
+        border-color: #007bff;
+      }
+
+      &.active {
+        background: #007bff;
+        color: white;
+        border-color: #007bff;
+      }
     }
   }
 }
 
-.navbar-item.is-active {
-  background-color: rgba(0,0,0,0.1);
-  font-weight: 600;
-}
-
-.hero {
-  .title {
-    text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+// Responsive design
+@media (max-width: 768px) {
+  .customers-grid {
+    grid-template-columns: 1fr;
+    gap: 15px;
   }
-}
 
-.customer-image {
-  border: 3px solid #f5f5f5;
-  transition: border-color 0.3s ease;
+  .customer-card {
+    padding: 15px;
+  }
 
-  &:hover {
-    border-color: #3273dc;
+  .customer-image {
+    img, .placeholder-image {
+      width: 150px;
+      height: 120px;
+    }
+  }
+
+  .page-header .page-title {
+    font-size: 2em;
   }
 }

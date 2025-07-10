@@ -1,54 +1,26 @@
 <!-- app/views/customers/alphabetized.html.erb -->
-<div class="hero is-primary is-small mb-5">
-  <div class="hero-body">
-    <div class="container">
-      <h1 class="title is-2">
-        <i class="fas fa-sort-alpha-down mr-3"></i>
-        <%= @page_title %>
-      </h1>
-      <p class="subtitle">
-        Customers sorted alphabetically by name (<strong><%= @customers.count %></strong> total)
-      </p>
-    </div>
+<div class="page-header">
+  <h1 class="page-title">Customers (Alphabetized)</h1>
+  <p class="page-subtitle">Customers sorted alphabetically by name (<%= @customers.count %> total)</p>
+</div>
+
+<div class="customers-nav">
+  <div class="nav-links">
+    <%= link_to "All Customers", root_path %>
+    <%= link_to "Alphabetized", alphabetized_customers_path, class: "active" %>
+    <%= link_to "Missing Email", missing_email_customers_path %>
+    <%= link_to "Admin Panel", "/admin", class: "admin-link" %>
   </div>
 </div>
 
-<div class="columns">
-  <div class="column is-8">
-    <div class="customers-list">
-      <% if @customers.any? %>
-        <% @customers.each do |customer| %>
-          <%= render 'customer', customer: customer %>
-        <% end %>
-      <% else %>
-        <div class="notification is-warning">
-          <p class="title is-5">No customers found</p>
-          <p>There are no customers in the system yet.</p>
-        </div>
-      <% end %>
+<div class="customers-grid">
+  <% if @customers.any? %>
+    <% @customers.each do |customer| %>
+      <%= render 'customer', customer: customer %>
+    <% end %>
+  <% else %>
+    <div class="empty-state">
+      <p>No customers found. <a href="/admin/customers/new">Add the first customer</a></p>
     </div>
-  </div>
-
-  <div class="column is-4">
-    <div class="box">
-      <h3 class="title is-5">Navigation</h3>
-      <div class="content">
-        <p><strong>Other Views:</strong></p>
-        <ul>
-          <li>
-            <%= link_to root_path, class: "has-text-link" do %>
-              <i class="fas fa-home mr-2"></i>
-              All Customers
-            <% end %>
-          </li>
-          <li>
-            <%= link_to missing_email_customers_path, class: "has-text-link" do %>
-              <i class="fas fa-envelope-open-text mr-2"></i>
-              Customers Missing Email
-            <% end %>
-          </li>
-        </ul>
-      </div>
-    </div>
-  </div>
+  <% end %>
 </div>
