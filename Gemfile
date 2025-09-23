@@ -4,7 +4,7 @@ gem "devise"  # Required by Active Admin for authentication
 gem "sassc-rails"
 
 # Bundle edge Rails instead: gem "rails", github: "rails/rails", branch: "main"
-gem "rails", "~> 8.0.2"
+gem "rails", "~> 8.0.3"
 # Use Sprockets for asset pipeline (required for ActiveAdmin)
 gem "sprockets-rails"
 # Use sqlite3 as the database for Active Record
